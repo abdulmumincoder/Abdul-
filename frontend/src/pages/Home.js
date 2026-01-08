@@ -101,7 +101,7 @@ export default function Home() {
           </div>
 
           {/* Network Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-20">
             {networks.map((network) => (
               <div
                 key={network.id}
@@ -150,6 +150,51 @@ export default function Home() {
                 <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-3xl"></div>
               </div>
             ))}
+          </div>
+
+          {/* Trust Indicators */}
+          <div className="max-w-6xl mx-auto px-4 pb-16">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-all">
+                <div className="flex justify-center mb-4">
+                  <svg className="w-16 h-16 text-[#10B981]" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-[#0F172A] mb-2">Instant</h3>
+                <p className="text-lg text-[#0F172A]">Delivery</p>
+              </div>
+
+              <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-all">
+                <div className="flex justify-center mb-4">
+                  <svg className="w-16 h-16 text-[#10B981]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-[#0F172A] mb-2">Secure</h3>
+                <p className="text-lg text-[#0F172A]">Payment</p>
+              </div>
+
+              <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-all">
+                <div className="flex justify-center mb-4">
+                  <svg className="w-16 h-16 text-[#10B981]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-[#0F172A] mb-2">24/7</h3>
+                <p className="text-lg text-[#0F172A]">Support</p>
+              </div>
+
+              <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-all">
+                <div className="flex justify-center mb-4">
+                  <svg className="w-16 h-16 text-[#10B981]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-[#0F172A] mb-2">All</h3>
+                <p className="text-lg text-[#0F172A]">Networks</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
