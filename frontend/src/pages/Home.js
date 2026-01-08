@@ -1,285 +1,126 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Phone, Zap, Shield, Clock, Wifi, Facebook, Twitter, Instagram, Mail } from 'lucide-react';
+import { Phone, Zap, Shield, Clock, Facebook, Twitter, Instagram, Mail } from 'lucide-react';
 import axios from 'axios';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-const networkConfig = {
-  mtn: {
-    name: 'MTN Ghana',
-    color: '#FFCC00',
-    textColor: '#000000',
-    accentColor: '#E6B800',
-    icon: '📱'
-  },
-  telecel: {
-    name: 'Telecel Ghana',
-    color: '#E60000',
-    textColor: '#FFFFFF',
-    accentColor: '#CC0000',
-    icon: '📡'
-  },
-  airteltigo: {
-    name: 'AirtelTigo',
-    color: '#003399',
-    textColor: '#FFFFFF',
-    accentColor: '#002266',
-    icon: '🌐'
-  }
-};
-
 export default function Home() {
   const navigate = useNavigate();
-  const [bundles, setBundles] = useState({ mtn: [], telecel: [], airteltigo: [] });
-  const [loading, setLoading] = useState(true);
   const [settings, setSettings] = useState(null);
 
   useEffect(() => {
-    fetchData();
+    fetchSettings();
   }, []);
 
-  const fetchData = async () => {
+  const fetchSettings = async () => {
     try {
-      const [mtnRes, telecelRes, airteltigoRes, settingsRes] = await Promise.all([
-        axios.get(`${API}/bundles?network=mtn&enabled_only=true`),
-        axios.get(`${API}/bundles?network=telecel&enabled_only=true`),
-        axios.get(`${API}/bundles?network=airteltigo&enabled_only=true`),
-        axios.get(`${API}/settings`)
-      ]);
-      
-      setBundles({
-        mtn: mtnRes.data.slice(0, 6),
-        telecel: telecelRes.data.slice(0, 6),
-        airteltigo: airteltigoRes.data.slice(0, 6)
-      });
-      setSettings(settingsRes.data);
+      const response = await axios.get(`${API}/settings`);
+      setSettings(response.data);
     } catch (error) {
-      console.error('Failed to load data:', error);
-    } finally {
-      setLoading(false);
+      console.error('Failed to load settings:', error);
     }
   };
 
-  const handleBundleClick = (bundle, network) => {
-    navigate('/checkout', { 
-      state: { 
-        bundle, 
-        network, 
-        config: networkConfig[network] 
-      } 
-    });
-  };
+  const networks = [
+    {
+      id: 'mtn',
+      name: 'MTN Ghana',
+      color: '#FFCC00',
+      textColor: '#000000',
+      accentColor: '#E6B800',
+      logo: 'https://placehold.co/100x100/FFCC00/000000?text=MTN'
+    },
+    {
+      id: 'telecel',
+      name: 'Telecel Ghana',
+      color: '#E60000',
+      textColor: '#FFFFFF',
+      accentColor: '#CC0000',
+      logo: 'https://placehold.co/100x100/E60000/FFFFFF?text=Telecel'
+    },
+    {
+      id: 'airteltigo',
+      name: 'AirtelTigo',
+      color: '#003399',
+      textColor: '#FFFFFF',
+      accentColor: '#002266',
+      logo: 'https://placehold.co/100x100/003399/FFFFFF?text=AT'
+    }
+  ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E2E8F0]">
-      {/* Hero Section with Animated Background */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-20"></div>
-        
-        <div className="max-w-7xl mx-auto px-4 py-20 md:py-28 relative z-10">
-          <div className="text-center mb-12">
-            <div className="inline-block mb-6">
-              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-6 py-3">
-                <Wifi className="w-5 h-5 text-[#10B981]" />
-                <span className="text-white font-semibold">Trusted by 50,000+ Customers</span>
-              </div>
-            </div>
-            
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-              Buy Mobile Data<br />
-              <span className="bg-gradient-to-r from-[#FFCC00] via-[#E60000] to-[#003399] bg-clip-text text-transparent">
-                Instantly in Ghana
-              </span>
-            </h1>
-            
-            <p className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-8">
-              Fast • Secure • Trusted by 50,000+ Customers
-            </p>
+    <div className="min-h-screen bg-[#F8FAFC]">
+      {/* Hero Section */}
+      <div className="max-w-md mx-auto md:max-w-4xl lg:max-w-6xl px-4 md:px-8 py-12 md:py-16">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0F172A] mb-4">
+            Buy Mobile Data<br />Instantly in Ghana
+          </h1>
+          <p className="text-base md:text-lg text-[#64748B] max-w-2xl mx-auto mb-8">
+            Fast, secure, and reliable data bundles for all networks. Get connected in seconds.
+          </p>
+        </div>
 
-            {/* Trust Indicators */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-              <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 hover:bg-white/20 transition-all">
-                <Zap className="w-10 h-10 mx-auto mb-3 text-[#10B981]" />
-                <p className="text-white font-semibold">Instant Delivery</p>
+        {/* Network Selection - Directly Below Heading */}
+        <div className="mb-16">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#0F172A] text-center mb-8">
+            Select Your Network
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {networks.map((network) => (
+              <div
+                key={network.id}
+                data-testid={`network-card-${network.id}`}
+                onClick={() => navigate(`/bundles/${network.id}`)}
+                className="relative overflow-hidden rounded-2xl p-8 h-48 flex flex-col justify-between cursor-pointer border-2 border-transparent hover:border-black/5 network-card-hover noise-texture"
+                style={{ backgroundColor: network.color }}
+              >
+                <div>
+                  <img
+                    src={network.logo}
+                    alt={network.name}
+                    className="w-16 h-16 mb-4 opacity-90"
+                  />
+                </div>
+                <div>
+                  <h3
+                    className="text-2xl font-bold mb-1"
+                    style={{ color: network.textColor }}
+                  >
+                    {network.name}
+                  </h3>
+                  <p
+                    className="text-sm font-medium opacity-90"
+                    style={{ color: network.textColor }}
+                  >
+                    View data bundles
+                  </p>
+                </div>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 hover:bg-white/20 transition-all">
-                <Shield className="w-10 h-10 mx-auto mb-3 text-[#10B981]" />
-                <p className="text-white font-semibold">Secure Payment</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 hover:bg-white/20 transition-all">
-                <Clock className="w-10 h-10 mx-auto mb-3 text-[#10B981]" />
-                <p className="text-white font-semibold">24/7 Support</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 hover:bg-white/20 transition-all">
-                <Phone className="w-10 h-10 mx-auto mb-3 text-[#10B981]" />
-                <p className="text-white font-semibold">All Networks</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Notice Banner */}
-      {settings?.notice && (
-        <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4">
-          <div className="max-w-7xl mx-auto px-4">
-            <p className="text-yellow-800 font-medium">{settings.notice}</p>
+        {/* Trust Indicators */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+          <div className="bg-white rounded-xl p-4 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <Zap className="w-8 h-8 mx-auto mb-2 text-[#10B981]" />
+            <p className="text-sm font-semibold text-[#0F172A]">Instant<br />Delivery</p>
+          </div>
+          <div className="bg-white rounded-xl p-4 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <Shield className="w-8 h-8 mx-auto mb-2 text-[#10B981]" />
+            <p className="text-sm font-semibold text-[#0F172A]">Secure<br />Payment</p>
+          </div>
+          <div className="bg-white rounded-xl p-4 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <Clock className="w-8 h-8 mx-auto mb-2 text-[#10B981]" />
+            <p className="text-sm font-semibold text-[#0F172A]">24/7<br />Support</p>
+          </div>
+          <div className="bg-white rounded-xl p-4 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <Phone className="w-8 h-8 mx-auto mb-2 text-[#10B981]" />
+            <p className="text-sm font-semibold text-[#0F172A]">All<br />Networks</p>
           </div>
         </div>
-      )}
-
-      {/* Data Bundles Section */}
-      <div className="max-w-7xl mx-auto px-4 py-16">
-        {loading ? (
-          <div className="text-center py-20">
-            <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-slate-900 mx-auto"></div>
-            <p className="mt-6 text-slate-600 text-lg">Loading bundles...</p>
-          </div>
-        ) : (
-          <div className="space-y-16">
-            {/* MTN Bundles */}
-            <div>
-              <div className="flex items-center gap-4 mb-8">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl" style={{ backgroundColor: networkConfig.mtn.color }}>
-                  {networkConfig.mtn.icon}
-                </div>
-                <div className="flex-1">
-                  <h2 className="text-3xl font-bold text-[#0F172A]">{networkConfig.mtn.name}</h2>
-                  <p className="text-slate-600">Choose your perfect data bundle</p>
-                </div>
-                <button
-                  onClick={() => navigate('/bundles/mtn')}
-                  className="hidden md:block px-6 py-3 rounded-xl font-bold transition-all hover:scale-105"
-                  style={{ backgroundColor: networkConfig.mtn.color, color: networkConfig.mtn.textColor }}
-                >
-                  View All
-                </button>
-              </div>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {bundles.mtn.map((bundle) => (
-                  <div
-                    key={bundle.id}
-                    data-testid={`bundle-card-${bundle.id}`}
-                    onClick={() => handleBundleClick(bundle, 'mtn')}
-                    className="bg-white rounded-2xl p-6 shadow-lg border-2 border-transparent hover:border-[#FFCC00] hover:shadow-xl transition-all cursor-pointer group"
-                  >
-                    <div className="flex justify-between items-start mb-4">
-                      <div>
-                        <h3 className="text-2xl font-bold text-[#0F172A] group-hover:text-[#FFCC00] transition-colors">{bundle.data_size}</h3>
-                        <p className="text-sm text-slate-500">Valid for {bundle.validity}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-3xl font-bold text-[#FFCC00]">₵{bundle.price.toFixed(2)}</p>
-                      </div>
-                    </div>
-                    <button
-                      className="w-full py-3 rounded-xl font-bold transition-all group-hover:scale-105"
-                      style={{ backgroundColor: networkConfig.mtn.color, color: networkConfig.mtn.textColor }}
-                    >
-                      Buy Now
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Telecel Bundles */}
-            <div>
-              <div className="flex items-center gap-4 mb-8">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl" style={{ backgroundColor: networkConfig.telecel.color }}>
-                  {networkConfig.telecel.icon}
-                </div>
-                <div className="flex-1">
-                  <h2 className="text-3xl font-bold text-[#0F172A]">{networkConfig.telecel.name}</h2>
-                  <p className="text-slate-600">Choose your perfect data bundle</p>
-                </div>
-                <button
-                  onClick={() => navigate('/bundles/telecel')}
-                  className="hidden md:block px-6 py-3 rounded-xl font-bold transition-all hover:scale-105"
-                  style={{ backgroundColor: networkConfig.telecel.color, color: networkConfig.telecel.textColor }}
-                >
-                  View All
-                </button>
-              </div>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {bundles.telecel.map((bundle) => (
-                  <div
-                    key={bundle.id}
-                    data-testid={`bundle-card-${bundle.id}`}
-                    onClick={() => handleBundleClick(bundle, 'telecel')}
-                    className="bg-white rounded-2xl p-6 shadow-lg border-2 border-transparent hover:border-[#E60000] hover:shadow-xl transition-all cursor-pointer group"
-                  >
-                    <div className="flex justify-between items-start mb-4">
-                      <div>
-                        <h3 className="text-2xl font-bold text-[#0F172A] group-hover:text-[#E60000] transition-colors">{bundle.data_size}</h3>
-                        <p className="text-sm text-slate-500">Valid for {bundle.validity}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-3xl font-bold text-[#E60000]">₵{bundle.price.toFixed(2)}</p>
-                      </div>
-                    </div>
-                    <button
-                      className="w-full py-3 rounded-xl font-bold transition-all group-hover:scale-105"
-                      style={{ backgroundColor: networkConfig.telecel.color, color: networkConfig.telecel.textColor }}
-                    >
-                      Buy Now
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* AirtelTigo Bundles */}
-            <div>
-              <div className="flex items-center gap-4 mb-8">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl" style={{ backgroundColor: networkConfig.airteltigo.color }}>
-                  {networkConfig.airteltigo.icon}
-                </div>
-                <div className="flex-1">
-                  <h2 className="text-3xl font-bold text-[#0F172A]">{networkConfig.airteltigo.name}</h2>
-                  <p className="text-slate-600">Choose your perfect data bundle</p>
-                </div>
-                <button
-                  onClick={() => navigate('/bundles/airteltigo')}
-                  className="hidden md:block px-6 py-3 rounded-xl font-bold transition-all hover:scale-105"
-                  style={{ backgroundColor: networkConfig.airteltigo.color, color: networkConfig.airteltigo.textColor }}
-                >
-                  View All
-                </button>
-              </div>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {bundles.airteltigo.map((bundle) => (
-                  <div
-                    key={bundle.id}
-                    data-testid={`bundle-card-${bundle.id}`}
-                    onClick={() => handleBundleClick(bundle, 'airteltigo')}
-                    className="bg-white rounded-2xl p-6 shadow-lg border-2 border-transparent hover:border-[#003399] hover:shadow-xl transition-all cursor-pointer group"
-                  >
-                    <div className="flex justify-between items-start mb-4">
-                      <div>
-                        <h3 className="text-2xl font-bold text-[#0F172A] group-hover:text-[#003399] transition-colors">{bundle.data_size}</h3>
-                        <p className="text-sm text-slate-500">Valid for {bundle.validity}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-3xl font-bold text-[#003399]">₵{bundle.price.toFixed(2)}</p>
-                      </div>
-                    </div>
-                    <button
-                      className="w-full py-3 rounded-xl font-bold transition-all group-hover:scale-105"
-                      style={{ backgroundColor: networkConfig.airteltigo.color, color: networkConfig.airteltigo.textColor }}
-                    >
-                      Buy Now
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Enhanced Footer */}
