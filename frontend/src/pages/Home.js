@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Phone, Zap, Shield, Clock, Facebook, Twitter, Instagram, Mail } from 'lucide-react';
+import { Phone, Wifi, ArrowRight, Facebook, Twitter, Instagram, Mail } from 'lucide-react';
 import axios from 'axios';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -27,104 +27,135 @@ export default function Home() {
       id: 'mtn',
       name: 'MTN Ghana',
       color: '#FFCC00',
-      textColor: '#000000',
-      accentColor: '#E6B800',
-      logo: 'https://placehold.co/100x100/FFCC00/000000?text=MTN'
+      gradientFrom: '#FFCC00',
+      gradientTo: '#FFB700',
+      textColor: '#000000'
     },
     {
       id: 'telecel',
       name: 'Telecel Ghana',
       color: '#E60000',
-      textColor: '#FFFFFF',
-      accentColor: '#CC0000',
-      logo: 'https://placehold.co/100x100/E60000/FFFFFF?text=Telecel'
+      gradientFrom: '#E60000',
+      gradientTo: '#CC0000',
+      textColor: '#FFFFFF'
     },
     {
       id: 'airteltigo',
       name: 'AirtelTigo',
       color: '#003399',
-      textColor: '#FFFFFF',
-      accentColor: '#002266',
-      logo: 'https://placehold.co/100x100/003399/FFFFFF?text=AT'
+      gradientFrom: '#0055CC',
+      gradientTo: '#CC0066',
+      textColor: '#FFFFFF'
     }
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
-      {/* Hero Section */}
-      <div className="max-w-md mx-auto md:max-w-4xl lg:max-w-6xl px-4 md:px-8 py-12 md:py-16">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0F172A] mb-4">
-            Buy Mobile Data<br />Instantly in Ghana
-          </h1>
-          <p className="text-base md:text-lg text-[#64748B] max-w-2xl mx-auto mb-8">
-            Fast, secure, and reliable data bundles for all networks. Get connected in seconds.
-          </p>
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Animated Background */}
+      <div className="fixed inset-0 bg-gradient-to-br from-[#001a4d] via-[#002266] to-[#001133]">
+        {/* Animated Network Lines */}
+        <div className="absolute inset-0 opacity-30">
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" style={{ stopColor: '#00BFFF', stopOpacity: 0.8 }} />
+                <stop offset="100%" style={{ stopColor: '#00BFFF', stopOpacity: 0 }} />
+              </radialGradient>
+              <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" style={{ stopColor: '#1E90FF', stopOpacity: 0.6 }} />
+                <stop offset="100%" style={{ stopColor: '#1E90FF', stopOpacity: 0 }} />
+              </radialGradient>
+            </defs>
+            <circle cx="20%" cy="30%" r="150" fill="url(#glow1)" className="animate-pulse" style={{ animationDuration: '3s' }} />
+            <circle cx="80%" cy="60%" r="200" fill="url(#glow2)" className="animate-pulse" style={{ animationDuration: '4s' }} />
+            <circle cx="50%" cy="80%" r="180" fill="url(#glow1)" className="animate-pulse" style={{ animationDuration: '3.5s' }} />
+            <circle cx="15%" cy="70%" r="120" fill="url(#glow2)" className="animate-pulse" style={{ animationDuration: '4.5s' }} />
+            <circle cx="85%" cy="20%" r="140" fill="url(#glow1)" className="animate-pulse" style={{ animationDuration: '3.8s' }} />
+          </svg>
         </div>
 
-        {/* Network Selection - Directly Below Heading */}
-        <div className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#0F172A] text-center mb-8">
-            Select Your Network
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Network Grid Pattern */}
+        <div className="absolute inset-0" style={{
+          backgroundImage: `
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)
+          `,
+          backgroundSize: '50px 50px'
+        }}></div>
+      </div>
+
+      {/* Main Content */}
+      <div className="relative z-10 min-h-screen flex items-center justify-center px-4 py-20">
+        <div className="max-w-6xl mx-auto w-full">
+          {/* Hero Text */}
+          <div className="text-center mb-16">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+              Buy Mobile <span className="text-white">Data</span><br />
+              <span className="italic bg-gradient-to-r from-[#00BFFF] via-[#1E90FF] to-[#4169E1] bg-clip-text text-transparent">
+                Instantly
+              </span> in Ghana
+            </h1>
+            <p className="text-xl text-slate-300 mt-6">
+              Fast • Secure • Trusted by 50,000+ Customers
+            </p>
+          </div>
+
+          {/* Network Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {networks.map((network) => (
               <div
                 key={network.id}
                 data-testid={`network-card-${network.id}`}
                 onClick={() => navigate(`/bundles/${network.id}`)}
-                className="relative overflow-hidden rounded-2xl p-8 h-48 flex flex-col justify-between cursor-pointer border-2 border-transparent hover:border-black/5 network-card-hover noise-texture"
-                style={{ backgroundColor: network.color }}
+                className="group relative overflow-hidden rounded-3xl p-8 h-72 flex flex-col justify-between cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+                style={{
+                  background: network.id === 'airteltigo' 
+                    ? `linear-gradient(135deg, ${network.gradientFrom} 0%, ${network.gradientTo} 100%)`
+                    : network.color
+                }}
               >
-                <div>
-                  <img
-                    src={network.logo}
-                    alt={network.name}
-                    className="w-16 h-16 mb-4 opacity-90"
-                  />
+                {/* Icon */}
+                <div className="flex justify-center items-center">
+                  <div 
+                    className="w-24 h-24 rounded-full flex items-center justify-center backdrop-blur-sm"
+                    style={{
+                      backgroundColor: network.id === 'mtn' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.2)'
+                    }}
+                  >
+                    <Wifi className="w-12 h-12" style={{ color: network.textColor }} />
+                  </div>
                 </div>
-                <div>
-                  <h3
-                    className="text-2xl font-bold mb-1"
+
+                {/* Network Name */}
+                <div className="text-center">
+                  <h3 
+                    className="text-3xl font-bold mb-4"
                     style={{ color: network.textColor }}
                   >
                     {network.name}
                   </h3>
-                  <p
-                    className="text-sm font-medium opacity-90"
-                    style={{ color: network.textColor }}
+                  <button
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all group-hover:gap-4"
+                    style={{
+                      backgroundColor: network.id === 'mtn' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)',
+                      color: network.textColor
+                    }}
                   >
-                    View data bundles
-                  </p>
+                    View Bundles
+                    <ArrowRight className="w-5 h-5" />
+                  </button>
                 </div>
+
+                {/* Hover Effect Overlay */}
+                <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-3xl"></div>
               </div>
             ))}
           </div>
         </div>
-
-        {/* Trust Indicators */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
-          <div className="bg-white rounded-xl p-4 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-            <Zap className="w-8 h-8 mx-auto mb-2 text-[#10B981]" />
-            <p className="text-sm font-semibold text-[#0F172A]">Instant<br />Delivery</p>
-          </div>
-          <div className="bg-white rounded-xl p-4 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-            <Shield className="w-8 h-8 mx-auto mb-2 text-[#10B981]" />
-            <p className="text-sm font-semibold text-[#0F172A]">Secure<br />Payment</p>
-          </div>
-          <div className="bg-white rounded-xl p-4 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-            <Clock className="w-8 h-8 mx-auto mb-2 text-[#10B981]" />
-            <p className="text-sm font-semibold text-[#0F172A]">24/7<br />Support</p>
-          </div>
-          <div className="bg-white rounded-xl p-4 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-            <Phone className="w-8 h-8 mx-auto mb-2 text-[#10B981]" />
-            <p className="text-sm font-semibold text-[#0F172A]">All<br />Networks</p>
-          </div>
-        </div>
       </div>
 
-      {/* Enhanced Footer */}
-      <footer className="bg-slate-900 text-white mt-20">
+      {/* Footer */}
+      <footer className="relative z-10 bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             {/* About Section */}
