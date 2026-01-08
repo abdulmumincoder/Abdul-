@@ -1,34 +1,58 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Global styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.btn-mtn {
+  background-color: var(--mtn-primary);
+  color: #000000;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.btn-mtn:hover {
+  background-color: var(--mtn-accent);
 }
 
-.App-link {
-    color: #61dafb;
+.btn-telecel {
+  background-color: var(--telecel-primary);
+  color: #ffffff;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.btn-telecel:hover {
+  background-color: var(--telecel-accent);
+}
+
+.btn-airteltigo {
+  background-color: var(--airteltigo-primary);
+  color: #ffffff;
+}
+
+.btn-airteltigo:hover {
+  background-color: var(--airteltigo-accent);
+}
+
+.network-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.network-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.bundle-item-hover {
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.bundle-item-hover:hover {
+  border-color: #cbd5e1;
+  transform: translateX(2px);
+}
+
+.btn-scale {
+  transition: transform 0.15s ease;
+}
+
+.btn-scale:active {
+  transform: scale(0.95);
 }
